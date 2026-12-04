@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "BaturGarden E-Commerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Koleksi Postman siap pakai untuk menguji RESTful API BaturGarden (Laravel Sanctum + AI)."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@baturgarden.test\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Register Buyer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"email\": \"budi@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone\": \"08123456789\",\n  \"address\": \"Jl. Gatot Subroto, Denpasar\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Public - List Products",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/products"
+      }
+    },
+    {
+      "name": "AI - Fruit Sommelier Chat",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/ai/chat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Buah paling manis untuk anak-anak\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Buyer - Checkout Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shipping_address\": \"Jl. Sunset Road No. 88, Kuta, Bali\",\n  \"payment_method\": \"bank_transfer\",\n  \"items\": [{ \"product_id\": 1, \"quantity_kg\": 2 }]\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Generate AI Product Description",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/admin/ai/generate-description",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Apel Fuji Organik\",\n  \"sweetness_level\": 4,\n  \"price_per_kg\": 45000,\n  \"category_name\": \"Apel & Pir\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Analytics Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{base_url}}/admin/stats"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+/backend/vendor/
+/backend/bootstrap/cache/
+/backend/storage/framework/
+/backend/storage/logs/
+/backend/storage/app/private/
+
+/frontend/.env
+/frontend/node_modules/
+/frontend/dist/
+/frontend/*.tsbuildinfo

@@ -1,0 +1,122 @@
+openapi: 3.0.3
+info:
+  title: BaturGarden E-Commerce API
+  description: RESTful API untuk penjualan aneka buah segar (apel, pisang, mangga, jeruk, anggur, dan lainnya) BaturGarden dengan Laravel Sanctum & AI Fruit Sommelier.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000/api
+    description: Laragon Local Dev Server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum Token
+paths:
+  /health:
+    get:
+      summary: Cek status API
+      responses:
+        '200':
+          description: API berjalan normal
+  /register:
+    post:
+      summary: Registrasi pembeli baru
+      responses:
+        '201':
+          description: Berhasil daftar dan mengembalikan token Sanctum
+  /login:
+    post:
+      summary: Login user (Admin atau Buyer)
+      responses:
+        '200':
+          description: Berhasil login dan mengembalikan token Sanctum
+  /products:
+    get:
+      summary: Daftar produk buah dengan filter kategori, kemanisan, harga, dan pencarian
+      parameters:
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: sweetness
+          schema: { type: integer, minimum: 1, maximum: 5 }
+        - in: query
+          name: max_price
+          schema: { type: number }
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        '200':
+          description: Paginated list of products
+  /products/{slug}:
+    get:
+      summary: Detail produk buah berdasarkan slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Detail produk
+  /categories:
+    get:
+      summary: Daftar kategori / jenis buah
+      responses:
+        '200':
+          description: List kategori
+  /ai/chat:
+    post:
+      summary: AI Fruit Sommelier & Konsultan Buah
+      responses:
+        '200':
+          description: Rekomendasi produk + jawaban konsultasi AI
+  /my-orders:
+    get:
+      summary: Daftar pesanan pembeli yang sedang login
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Daftar pesanan
+  /orders:
+    post:
+      summary: Buat pesanan baru (Checkout)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: Pesanan berhasil dibuat
+  /admin/stats:
+    get:
+      summary: Ringkasan analytics admin
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Statistik pendapatan, pesanan, dan stok menipis
+  /admin/products:
+    post:
+      summary: Tambah produk buah baru (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '201':
+          description: Produk ditambahkan
+  /admin/ai/generate-description:
+    post:
+      summary: Generate deskripsi pemasaran produk dengan AI (Admin)
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Deskripsi pemasaran hasil AI
+  /admin/orders/{id}/status:
+    patch:
+      summary: Ubah status pesanan (pending, processing, shipped, completed)
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Status diperbarui
